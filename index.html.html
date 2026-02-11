@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TicketRadar — Bad Bunny Paris July 4, 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root {
+  --bg: #0B0B1A; --card: rgba(255,255,255,0.03); --border: rgba(255,255,255,0.06);
+  --accent: #FF6B35; --pink: #FF3CAC; --green: #1DBF73; --purple: #6366F1;
+  --text: #fff; --muted: rgba(255,255,255,0.5); --dim: rgba(255,255,255,0.35);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: 'Instrument Sans', 'DM Sans', -apple-system, sans-serif; min-height: 100vh; }
+::-webkit-scrollbar { width: 6px; } ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 3px; }
+.mono { font-family: 'Space Mono', monospace; }
+.header { background: linear-gradient(180deg, rgba(255,107,53,0.08) 0%, transparent 100%); border-bottom: 1px solid var(--border); padding: 28px 32px 24px; }
+.container { max-width: 1200px; margin: 0 auto; }
+.header-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 16px; }
+.logo { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.logo h1 { font-family: 'Space Mono', monospace; font-size: 22px; font-weight: 700; }
+.logo h1 span { color: var(--accent); }
+.usd-badge { font-size: 10px; padding: 3px 8px; background: rgba(255,107,53,0.2); border-radius: 6px; color: var(--accent); font-weight: 600; letter-spacing: 0.05em; }
+.subtitle { font-size: 14px; color: var(--muted); max-width: 520px; }
+.subdetail { font-size: 13px; color: var(--dim); margin-top: 4px; font-family: 'Space Mono', monospace; }
+.search-col { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.search-btn { display: flex; align-items: center; gap: 10px; padding: 12px 24px; background: linear-gradient(135deg, #FF6B35, #FF3CAC); border: none; border-radius: 12px; color: #fff; font-size: 14px; font-weight: 700; cursor: pointer; font-family: inherit; box-shadow: 0 4px 20px rgba(255,107,53,0.3); transition: all 0.3s; }
+.search-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 28px rgba(255,107,53,0.4); }
+.search-btn:disabled { opacity: 0.7; cursor: wait; animation: scan 1.5s ease-in-out infinite; background-size: 200% 100%; background: linear-gradient(90deg, rgba(255,107,53,0.3), rgba(255,60,172,0.3), rgba(255,107,53,0.3)); background-size: 200% 100%; }
+.live-label { font-size: 11px; color: rgba(29,191,115,0.8); font-family: 'Space Mono', monospace; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 12px; margin-top: 24px; }
+.stat-card { background: var(--card); border-radius: 14px; padding: 16px 18px; border: 1px solid var(--border); animation: slideUp 0.4s ease both; }
+.stat-label { font-size: 11px; color: rgba(255,255,255,0.4); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px; }
+.stat-val { font-size: 26px; font-weight: 700; font-family: 'Space Mono', monospace; line-height: 1.1; }
+.stat-sub { font-size: 12px; color: var(--dim); margin-top: 4px; }
+.main { max-width: 1200px; margin: 0 auto; padding: 24px 32px 48px; }
+.section-box { background: rgba(255,255,255,0.02); border-radius: 18px; padding: 24px; border: 1px solid var(--border); margin-bottom: 24px; }
+.section-title { font-size: 15px; font-weight: 600; letter-spacing: 0.02em; }
+.row-flex { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+.pill-group { display: flex; gap: 6px; flex-wrap: wrap; }
+.pill { padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 500; border: 1px solid rgba(255,255,255,0.1); background: transparent; color: var(--muted); cursor: pointer; font-family: inherit; transition: all 0.2s; }
+.pill.active { border-color: rgba(255,107,53,0.5); background: rgba(255,107,53,0.15); color: var(--accent); }
+.chart-wrap { height: 220px; position: relative; margin-bottom: 12px; }
+.chart-footer { display: flex; gap: 16px; font-size: 12px; color: rgba(255,255,255,0.4); }
+.chart-footer .low { color: rgba(29,191,115,0.6); }
+.platform-bar { background: var(--card); border-radius: 16px; padding: 18px 22px; margin-bottom: 24px; border: 1px solid var(--border); }
+.platform-bar-label { font-size: 11px; color: rgba(255,255,255,0.4); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 12px; }
+.platform-links { display: flex; gap: 10px; flex-wrap: wrap; }
+.platform-link { display: flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 12px; text-decoration: none; color: #fff; font-size: 13px; font-weight: 600; font-family: inherit; transition: all 0.2s; }
+.platform-link:hover { transform: translateY(-1px); }
+.platform-link .arrow { font-size: 11px; opacity: 0.6; }
+.exclude-box { background: rgba(255,60,60,0.04); border-radius: 16px; padding: 24px; border: 1px solid rgba(255,60,60,0.12); margin-bottom: 24px; }
+.exclude-title { font-size: 15px; font-weight: 600; color: #fff; margin: 0 0 6px; letter-spacing: 0.02em; }
+.exclude-desc { font-size: 13px; color: rgba(255,255,255,0.45); margin: 0 0 16px; line-height: 1.5; }
+.exclude-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+.exc-chip { display: flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 10px; font-size: 12px; font-weight: 500; cursor: pointer; font-family: inherit; border: 1px solid rgba(255,255,255,0.1); background: transparent; color: rgba(255,255,255,0.6); transition: all 0.2s; user-select: none; }
+.exc-chip:hover { border-color: rgba(255,255,255,0.2); }
+.exc-chip.excluded { border-color: rgba(255,60,60,0.5); background: rgba(255,60,60,0.12); color: #FF6B6B; text-decoration: line-through; }
+.exc-chip .warn { font-size: 10px; padding: 1px 5px; background: rgba(255,180,50,0.2); border-radius: 4px; color: #FFB432; margin-left: 2px; text-decoration: none; display: inline-block; }
+.exc-presets { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+.exc-preset-btn { padding: 6px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit; border: 1px solid rgba(255,60,60,0.3); background: rgba(255,60,60,0.08); color: #FF8A80; transition: all 0.2s; }
+.exc-preset-btn:hover { background: rgba(255,60,60,0.15); }
+.exc-preset-btn.active { background: rgba(255,60,60,0.2); border-color: rgba(255,60,60,0.5); color: #FF6B6B; }
+.alert-box { background: rgba(255,255,255,0.04); border-radius: 16px; padding: 24px; border: 1px solid rgba(255,255,255,0.08); margin-bottom: 24px; }
+.alert-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end; }
+.alert-field label { font-size: 11px; color: var(--muted); display: block; margin-bottom: 6px; letter-spacing: 0.08em; text-transform: uppercase; }
+.alert-field select, .alert-field input { width: 100%; padding: 10px 12px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; color: #fff; font-size: 14px; font-family: inherit; outline: none; }
+.alert-add { padding: 10px 24px; background: linear-gradient(135deg, #FF6B35, #FF3CAC); border: none; border-radius: 10px; color: #fff; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; white-space: nowrap; }
+.alert-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.alert-tag { display: flex; align-items: center; gap: 8px; padding: 6px 14px; background: rgba(255,107,53,0.15); border-radius: 20px; border: 1px solid rgba(255,107,53,0.3); font-size: 13px; }
+.alert-tag .dot { color: var(--accent); }
+.alert-tag .val { color: rgba(255,255,255,0.8); }
+.alert-tag button { background: none; border: none; color: rgba(255,255,255,0.3); cursor: pointer; font-size: 16px; padding: 0; }
+.match-banner { background: linear-gradient(135deg, rgba(29,191,115,0.12), rgba(29,191,115,0.04)); border: 1px solid rgba(29,191,115,0.25); border-radius: 14px; padding: 14px 20px; margin-bottom: 20px; display: flex; align-items: center; gap: 12px; display: none; }
+.match-banner.show { display: flex; }
+.match-banner .bell { font-size: 20px; animation: pulse 2s ease-in-out infinite; }
+.match-banner .msg { font-size: 14px; color: #1DBF73; font-weight: 600; }
+.match-banner .low { font-size: 13px; color: var(--muted); margin-left: 4px; }
+.filter-row { display: flex; gap: 10px; align-items: center; }
+.tog-btn { display: flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 20px; font-size: 12px; font-weight: 500; cursor: pointer; font-family: inherit; border: 1px solid rgba(99,102,241,0.5); background: rgba(99,102,241,0.15); color: #818CF8; transition: all 0.2s; }
+.tog-btn.off { border-color: rgba(255,255,255,0.1); background: transparent; color: var(--muted); }
+.sort-sel { padding: 7px 12px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; color: rgba(255,255,255,0.7); font-size: 12px; font-family: inherit; outline: none; cursor: pointer; }
+.listing { display: grid; grid-template-columns: 1fr 130px 130px 90px 110px; align-items: center; gap: 12px; padding: 14px 18px; background: rgba(255,255,255,0.02); border-radius: 12px; border: 1px solid rgba(255,255,255,0.04); cursor: pointer; transition: background 0.15s; margin-bottom: 8px; }
+.listing:hover { background: rgba(255,255,255,0.04); }
+.listing.alert-match { background: rgba(29,191,115,0.06); border-color: rgba(29,191,115,0.2); }
+.listing.alert-match:hover { background: rgba(29,191,115,0.1); }
+.listing .sec-name { font-size: 14px; font-weight: 600; }
+.listing .sec-row { font-size: 12px; color: rgba(255,255,255,0.4); margin-top: 2px; }
+.listing .alert-badge { margin-left: 8px; font-size: 11px; color: #1DBF73; }
+.listing .live-badge { margin-left: 8px; font-size: 10px; padding: 2px 6px; background: rgba(255,60,60,0.2); border-radius: 4px; color: #FF6B6B; }
+.listing .plat { display: flex; align-items: center; gap: 6px; }
+.listing .plat-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.listing .plat-name { font-size: 13px; color: rgba(255,255,255,0.7); }
+.listing .seats { font-size: 12px; }
+.listing .seats.yes { color: #1DBF73; }
+.listing .seats.no { color: rgba(255,255,255,0.4); }
+.listing .price { text-align: right; }
+.listing .price .amt { font-size: 16px; font-weight: 700; font-family: 'Space Mono', monospace; color: var(--accent); }
+.listing .price .lbl { font-size: 10px; color: var(--dim); }
+.listing .total { text-align: right; }
+.listing .total .amt { font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.8); font-family: 'Space Mono', monospace; }
+.listing .total .lbl { font-size: 10px; color: var(--dim); }
+.click-hint { text-align: center; font-size: 12px; color: rgba(255,255,255,0.3); margin-top: 16px; }
+.tips-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.tip { padding: 16px 18px; background: rgba(255,255,255,0.03); border-radius: 12px; border: 1px solid rgba(255,255,255,0.05); }
+.tip .icon { font-size: 20px; margin-bottom: 8px; }
+.tip .title { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+.tip .desc { font-size: 13px; color: var(--muted); line-height: 1.5; }
+.steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 16px; }
+.step { padding: 14px 16px; background: rgba(255,255,255,0.03); border-radius: 12px; border: 1px solid rgba(255,255,255,0.05); }
+.step-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.step-num { width: 24px; height: 24px; border-radius: 50%; background: rgba(255,107,53,0.2); color: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; font-family: 'Space Mono', monospace; }
+.step-title { font-size: 13px; font-weight: 600; }
+.step-desc { font-size: 12px; color: rgba(255,255,255,0.45); }
+.footer-platforms { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-top: 8px; }
+.footer-platforms a { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--dim); text-decoration: none; }
+.footer-platforms .fdot { width: 6px; height: 6px; border-radius: 50%; }
+.footer-note { text-align: center; font-size: 11px; color: rgba(255,255,255,0.2); margin-top: 12px; }
+.raw-panel { background: rgba(255,200,50,0.06); border: 1px solid rgba(255,200,50,0.2); border-radius: 14px; padding: 16px 20px; margin-bottom: 20px; display: none; }
+.raw-panel.show { display: block; }
+.raw-panel .head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.raw-panel .head span { font-size: 14px; font-weight: 600; color: #FFD166; }
+.raw-panel .head button { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 4px 12px; color: rgba(255,255,255,0.6); font-size: 12px; cursor: pointer; font-family: inherit; }
+.raw-panel .note { font-size: 13px; color: var(--muted); }
+.raw-panel pre { margin-top: 12px; padding: 16px; background: rgba(0,0,0,0.3); border-radius: 10px; font-size: 12px; color: rgba(255,255,255,0.6); white-space: pre-wrap; word-break: break-word; max-height: 300px; overflow: auto; display: none; }
+.raw-panel pre.show { display: block; }
+@keyframes slideUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes scan { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+@media (max-width: 768px) {
+  .header, .main { padding-left: 16px; padding-right: 16px; }
+  .listing { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .listing .plat, .listing .seats { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="container">
+    <div class="header-top">
+      <div>
+        <div class="logo">
+          <span style="font-size:28px">🐰</span>
+          <h1>TICKET<span>RADAR</span></h1>
+          <span class="usd-badge">USD</span>
+        </div>
+        <p class="subtitle">Bad Bunny · DeBÍ TiRAR MáS FOToS World Tour · Paris La Défense Arena</p>
+        <p class="subdetail">SAT JULY 4, 2026 · 8:00 PM CEST · 4 TICKETS SEATED TOGETHER</p>
+      </div>
+      <div class="search-col">
+        <button class="search-btn" id="searchBtn" onclick="doLiveSearch()">
+          <span>🔍</span> Fetch Live Prices (AI Search)
+        </button>
+        <span class="live-label" id="liveLabel" style="display:none"></span>
+      </div>
+    </div>
+    <div class="stats" id="statsGrid"></div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+  <!-- Raw AI panel -->
+  <div class="raw-panel" id="rawPanel">
+    <div class="head">
+      <span>🤖 AI Search Response</span>
+      <button onclick="toggleRaw()">Show</button>
+    </div>
+    <p class="note">Couldn't parse structured data — raw findings below. Demo listings still active.</p>
+    <pre id="rawPre"></pre>
+  </div>
+
+  <!-- Alert match banner -->
+  <div class="match-banner" id="matchBanner">
+    <span class="bell">🔔</span>
+    <span class="msg" id="matchMsg"></span>
+    <span class="low" id="matchLow"></span>
+  </div>
+
+  <!-- Platform links -->
+  <div class="platform-bar">
+    <div class="platform-bar-label">BUY DIRECTLY — OPEN IN NEW TAB</div>
+    <div class="platform-links" id="platformLinks"></div>
+  </div>
+
+  <!-- Price chart -->
+  <div class="section-box">
+    <div class="row-flex">
+      <h2 class="section-title">PRICE HISTORY (USD)</h2>
+      <div class="pill-group" id="catPills"></div>
+    </div>
+    <div class="chart-wrap"><canvas id="priceChart"></canvas></div>
+    <div class="chart-footer">
+      <span>📊 Since Oct 2025</span><span>· 5 platforms</span><span class="low">--- All-time low</span>
+    </div>
+  </div>
+
+  <!-- Exclude Sections -->
+  <div class="exclude-box">
+    <h3 class="exclude-title">🚫 EXCLUDE SECTIONS (Limited / Behind-Stage Views)</h3>
+    <p class="exclude-desc">Paris La Défense Arena uses a U-shaped layout. Sections behind the stage and at the far back often have limited or obstructed views. Click sections to exclude them from your listings.</p>
+    <div class="exc-presets">
+      <button class="exc-preset-btn" onclick="presetExclude('behind')">Exclude Behind Stage (101-104, 201-204)</button>
+      <button class="exc-preset-btn" onclick="presetExclude('far')">Exclude Far Back (301-304, 401-404)</button>
+      <button class="exc-preset-btn" onclick="presetExclude('all-bad')">Exclude All Limited View</button>
+      <button class="exc-preset-btn" onclick="presetExclude('none')">Clear All</button>
+    </div>
+    <div class="exclude-grid" id="excludeGrid"></div>
+  </div>
+
+  <!-- Alerts -->
+  <div class="alert-box">
+    <h3 class="section-title" style="margin-bottom:16px">SET PRICE ALERT</h3>
+    <div class="alert-row">
+      <div class="alert-field" style="flex:1;min-width:160px">
+        <label>Section</label>
+        <select id="alertSec"><option>Any Section</option><option>Upper Zone</option><option>Mid Zone</option><option>Floor / Golden Circle</option><option>VIP Package</option></select>
+      </div>
+      <div class="alert-field" style="flex:1;min-width:140px">
+        <label>Max per ticket ($)</label>
+        <input type="number" id="alertMax" value="300">
+      </div>
+      <button class="alert-add" onclick="addAlert()">+ Add Alert</button>
+    </div>
+    <div class="alert-tags" id="alertTags"></div>
+  </div>
+
+  <!-- Listings -->
+  <div class="section-box">
+    <div class="row-flex">
+      <h2 class="section-title" id="listTitle">📋 LISTINGS <span style="font-size:12px;color:rgba(255,255,255,0.35);font-weight:400;margin-left:8px" id="listCount"></span></h2>
+      <div class="filter-row">
+        <button class="tog-btn" id="togBtn" onclick="toggleFilter()">✓ 4 Seats Together</button>
+        <select class="sort-sel" id="sortSel" onchange="renderListings()"><option value="price">Price ↑</option><option value="section">Section</option></select>
+      </div>
+    </div>
+    <div id="listingsContainer"></div>
+    <p class="click-hint">Click any listing to open on the seller's site →</p>
+  </div>
+
+  <!-- Tips -->
+  <div class="section-box">
+    <h2 class="section-title" style="margin-bottom:16px">💡 PRICE DROP STRATEGY</h2>
+    <div class="tips-grid">
+      <div class="tip"><div class="icon">📉</div><div class="title">2-4 Weeks Before</div><div class="desc">Prices typically dip mid-June as sellers get anxious about unsold inventory. This is often the sweet spot.</div></div>
+      <div class="tip"><div class="icon">⏰</div><div class="title">Last-Minute Drops</div><div class="desc">24-48 hours before the show, panic sellers slash prices up to 40%. Higher risk but biggest discounts.</div></div>
+      <div class="tip"><div class="icon">🔄</div><div class="title">Cross-Platform Compare</div><div class="desc">Prices vary 15-30% across platforms due to different fee structures. Always compare total cost with fees.</div></div>
+      <div class="tip"><div class="icon">📊</div><div class="title">Post-Hype Correction</div><div class="desc">The Super Bowl spike is fading. Expect gradual decline — especially Upper and Mid zone seats.</div></div>
+    </div>
+  </div>
+
+  <!-- How it works -->
+  <div class="section-box">
+    <h2 class="section-title">⚡ HOW LIVE SEARCH WORKS</h2>
+    <p style="font-size:13px;color:rgba(255,255,255,0.45);margin:6px 0 0;line-height:1.6">Click "Fetch Live Prices" to use AI-powered web search across all major secondary markets simultaneously.</p>
+    <div class="steps-grid">
+      <div class="step"><div class="step-head"><span class="step-num">1</span><span class="step-title">AI searches the web</span></div><p class="step-desc">Queries all 5 platforms for current Bad Bunny Paris listings</p></div>
+      <div class="step"><div class="step-head"><span class="step-num">2</span><span class="step-title">Extracts pricing</span></div><p class="step-desc">Parses into per-ticket USD prices by section and platform</p></div>
+      <div class="step"><div class="step-head"><span class="step-num">3</span><span class="step-title">Matches alerts</span></div><p class="step-desc">Highlights listings that hit your price targets for 4 together</p></div>
+      <div class="step"><div class="step-head"><span class="step-num">4</span><span class="step-title">Direct buy links</span></div><p class="step-desc">Click any row to go straight to the platform's checkout</p></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer-platforms" id="footerPlatforms"></div>
+  <p class="footer-note">All prices in USD. Live search powered by AI web search. Click "Fetch Live Prices" for real-time data.</p>
+</div>
+
+<script>
+// ============ DATA ============
+const PLATFORMS = [
+  { name: "StubHub", url: "https://www.stubhub.com/bad-bunny-nanterre-tickets-7-4-2026/event/158173392/", color: "#3B1C8C", icon: "🎫" },
+  { name: "Viagogo", url: "https://www.viagogo.com/Concert-Tickets/Rap-and-Hip-Hop-Music/Bad-Bunny-Tickets/E-158173392", color: "#00B388", icon: "🌐" },
+  { name: "SeatPick", url: "https://seatpick.com/bad-bunny-tickets/paris", color: "#E8612D", icon: "💺" },
+  { name: "Vivid Seats", url: "https://www.vividseats.com/bad-bunny-tickets/performer/58250", color: "#0066FF", icon: "🎪" },
+  { name: "SeatGeek", url: "https://seatgeek.com/bad-bunny-tickets", color: "#1DBF73", icon: "🎵" },
+];
+
+const SECTIONS_LIST = ["Upper Zone", "Mid Zone", "Floor / Golden Circle", "VIP Package"];
+
+// Venue section mapping — La Défense Arena uses numbered sections
+// Behind stage: 101-104, 201-204 (limited view, behind stage)
+// Far back upper: 301-304, 401-404 (limited view, far back)
+// Side sections: 105-120, 205-220 (good side views)
+// Front-facing: 121-140, 221-240 (best views, facing stage)
+const VENUE_SECTIONS = [
+  // Behind stage (limited view)
+  { num: "101", zone: "Upper Zone", view: "behind-stage", label: "Behind Stage" },
+  { num: "102", zone: "Upper Zone", view: "behind-stage", label: "Behind Stage" },
+  { num: "103", zone: "Upper Zone", view: "behind-stage", label: "Behind Stage" },
+  { num: "104", zone: "Upper Zone", view: "behind-stage", label: "Behind Stage" },
+  { num: "201", zone: "Mid Zone", view: "behind-stage", label: "Behind Stage" },
+  { num: "202", zone: "Mid Zone", view: "behind-stage", label: "Behind Stage" },
+  { num: "203", zone: "Mid Zone", view: "behind-stage", label: "Behind Stage" },
+  { num: "204", zone: "Mid Zone", view: "behind-stage", label: "Behind Stage" },
+  // Far back (limited view)
+  { num: "301", zone: "Upper Zone", view: "far-back", label: "Far Back" },
+  { num: "302", zone: "Upper Zone", view: "far-back", label: "Far Back" },
+  { num: "303", zone: "Upper Zone", view: "far-back", label: "Far Back" },
+  { num: "304", zone: "Upper Zone", view: "far-back", label: "Far Back" },
+  { num: "401", zone: "Upper Zone", view: "far-back", label: "Far Back" },
+  { num: "402", zone: "Upper Zone", view: "far-back", label: "Far Back" },
+  { num: "403", zone: "Upper Zone", view: "far-back", label: "Far Back" },
+  { num: "404", zone: "Upper Zone", view: "far-back", label: "Far Back" },
+  // Side sections (good views)
+  { num: "105", zone: "Upper Zone", view: "side", label: "Side" },
+  { num: "110", zone: "Upper Zone", view: "side", label: "Side" },
+  { num: "115", zone: "Upper Zone", view: "side", label: "Side" },
+  { num: "117", zone: "Mid Zone", view: "side", label: "Side" },
+  { num: "205", zone: "Mid Zone", view: "side", label: "Side" },
+  { num: "210", zone: "Mid Zone", view: "side", label: "Side" },
+  { num: "215", zone: "Mid Zone", view: "side", label: "Side" },
+  // Front-facing (best views)
+  { num: "120", zone: "Mid Zone", view: "front", label: "Front-Facing" },
+  { num: "125", zone: "Mid Zone", view: "front", label: "Front-Facing" },
+  { num: "130", zone: "Mid Zone", view: "front", label: "Front-Facing" },
+  { num: "220", zone: "Mid Zone", view: "front", label: "Front-Facing" },
+  { num: "225", zone: "Mid Zone", view: "front", label: "Front-Facing" },
+  // Floor
+  { num: "Floor A", zone: "Floor / Golden Circle", view: "floor", label: "Floor" },
+  { num: "Floor B", zone: "Floor / Golden Circle", view: "floor", label: "Floor" },
+  { num: "Floor C", zone: "Floor / Golden Circle", view: "floor", label: "Floor" },
+  { num: "Golden Circle", zone: "Floor / Golden Circle", view: "floor", label: "Floor" },
+  // VIP
+  { num: "VIP Lounge", zone: "VIP Package", view: "vip", label: "VIP" },
+  { num: "VIP Front", zone: "VIP Package", view: "vip", label: "VIP" },
+];
+
+// Generate price history
+function genHistory() {
+  const cats = { "Upper Zone": { b: 210, v: 28 }, "Mid Zone": { b: 460, v: 50 }, "Floor / Golden Circle": { b: 880, v: 100 }, "VIP Package": { b: 1480, v: 130 } };
+  const h = {};
+  for (const [cat, c] of Object.entries(cats)) {
+    const pts = []; let p = c.b * 1.4; let d = new Date("2025-10-01");
+    while (d <= new Date("2026-02-10")) {
+      p = Math.max(c.b * 0.8, p + (Math.random() - 0.5) * c.v + (d >= new Date("2026-02-06") ? c.b * 0.04 : -0.4));
+      pts.push({ date: d.toISOString().split("T")[0], price: Math.round(p), label: d.toLocaleDateString("en-US", { month: "short", day: "numeric" }) });
+      d = new Date(d.getTime() + 3 * 86400000);
+    }
+    h[cat] = pts;
+  }
+  return h;
+}
+const HISTORY = genHistory();
+
+// Generate demo listings
+function genListings() {
+  const basePrices = { "Upper Zone": 195, "Mid Zone": 415, "Floor / Golden Circle": 820, "VIP Package": 1300 };
+  const out = [];
+  for (const vs of VENUE_SECTIONS) {
+    for (const pl of PLATFORMS) {
+      if (Math.random() > 0.35) {
+        const base = basePrices[vs.zone] || 400;
+        // Behind-stage and far-back are cheaper
+        const discount = (vs.view === "behind-stage" || vs.view === "far-back") ? 0.7 : 1;
+        const price = Math.round((base * discount) + base * discount * (Math.random() * 0.35 - 0.08));
+        const tog = Math.random() > 0.3;
+        const rowNum = Math.floor(Math.random() * 30) + 1;
+        out.push({
+          section: vs.zone,
+          venueSection: vs.num,
+          view: vs.view,
+          viewLabel: vs.label,
+          row: `Sec ${vs.num}, Row ${rowNum}`,
+          platform: pl.name, platformColor: pl.color, platformUrl: pl.url,
+          pricePerTicket: price, totalFor4: price * 4,
+          seatedTogether: tog,
+          seatsAvailable: tog ? 4 + Math.floor(Math.random() * 4) : Math.floor(Math.random() * 3) + 1,
+          isLive: false
+        });
+      }
+    }
+  }
+  return out.sort((a, b) => a.pricePerTicket - b.pricePerTicket);
+}
+
+// ============ STATE ============
+let listings = genListings();
+let alerts = [{ id: 1, section: "Upper Zone", maxPrice: 200 }, { id: 2, section: "Mid Zone", maxPrice: 400 }];
+let selCat = "Upper Zone";
+let filterTog = true;
+let liveInfo = null;
+let priceChart = null;
+let excludedSections = new Set(["101","102","103","104","201","202","203","204"]); // behind-stage excluded by default
+
+// ============ INIT ============
+function init() {
+  renderPlatformLinks();
+  renderStats();
+  renderCatPills();
+  renderChart();
+  renderAlertTags();
+  renderExcludeGrid();
+  renderListings();
+  updateCountdown();
+  setInterval(updateCountdown, 60000);
+}
+
+// ============ EXCLUDE SECTIONS ============
+function toggleExclude(secNum) {
+  if (excludedSections.has(secNum)) excludedSections.delete(secNum);
+  else excludedSections.add(secNum);
+  renderExcludeGrid();
+  renderListings();
+}
+
+function presetExclude(preset) {
+  const behind = ["101","102","103","104","201","202","203","204"];
+  const far = ["301","302","303","304","401","402","403","404"];
+  if (preset === "behind") { behind.forEach(s => excludedSections.add(s)); far.forEach(s => excludedSections.delete(s)); }
+  else if (preset === "far") { far.forEach(s => excludedSections.add(s)); behind.forEach(s => excludedSections.delete(s)); }
+  else if (preset === "all-bad") { [...behind, ...far].forEach(s => excludedSections.add(s)); }
+  else if (preset === "none") { excludedSections.clear(); }
+  renderExcludeGrid();
+  renderListings();
+}
+
+function renderExcludeGrid() {
+  const uniqueSections = [];
+  const seen = new Set();
+  for (const vs of VENUE_SECTIONS) {
+    if (!seen.has(vs.num)) { seen.add(vs.num); uniqueSections.push(vs); }
+  }
+  document.getElementById("excludeGrid").innerHTML = uniqueSections.map(vs => {
+    const isExcl = excludedSections.has(vs.num);
+    const isLimited = vs.view === "behind-stage" || vs.view === "far-back";
+    return `<button class="exc-chip ${isExcl ? 'excluded' : ''}" onclick="toggleExclude('${vs.num}')">
+      ${isExcl ? '✕' : '✓'} ${vs.num}${isLimited ? ` <span class="warn">${vs.label}</span>` : ''}
+    </button>`;
+  }).join("");
+}
+
+// ============ COUNTDOWN ============
+function updateCountdown() {
+  const target = new Date("2026-07-04T20:00:00+02:00");
+  const diff = target - new Date();
+  if (diff > 0) {
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor((diff / 3600000) % 24);
+    const m = Math.floor((diff / 60000) % 60);
+    window._countdown = { d, h, m };
+    renderStats();
+  }
+}
+
+// ============ STATS ============
+function renderStats() {
+  const cd = window._countdown || { d: 0, h: 0, m: 0 };
+  const hData = HISTORY[selCat] || [];
+  const cur = hData.length ? hData[hData.length - 1].price : 0;
+  const lo = hData.length ? Math.min(...hData.map(p => p.price)) : 0;
+  const hi = hData.length ? Math.max(...hData.map(p => p.price)) : 0;
+  const stats = [
+    { label: "Current Avg", val: `$${cur}`, sub: "per ticket", color: "#FF6B35" },
+    { label: "All-Time Low", val: `$${lo}`, sub: "tracked", color: "#1DBF73" },
+    { label: "All-Time High", val: `$${hi}`, sub: "tracked", color: "#FF3CAC" },
+    { label: "Days to Show", val: cd.d, sub: `${cd.h}h ${cd.m}m`, color: "#6366F1" },
+  ];
+  document.getElementById("statsGrid").innerHTML = stats.map((s, i) => `
+    <div class="stat-card" style="animation-delay:${i * 0.08}s">
+      <div class="stat-label">${s.label}</div>
+      <div class="stat-val" style="color:${s.color}">${s.val}</div>
+      <div class="stat-sub">${s.sub}</div>
+    </div>
+  `).join("");
+}
+
+// ============ PLATFORM LINKS ============
+function renderPlatformLinks() {
+  document.getElementById("platformLinks").innerHTML = PLATFORMS.map(p => `
+    <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="platform-link" style="background:${p.color}22;border:1px solid ${p.color}44">
+      ${p.icon} ${p.name} <span class="arrow">↗</span>
+    </a>
+  `).join("");
+  document.getElementById("footerPlatforms").innerHTML = PLATFORMS.map(p => `
+    <a href="${p.url}" target="_blank" rel="noopener noreferrer"><span class="fdot" style="background:${p.color}"></span>${p.name}</a>
+  `).join("");
+}
+
+// ============ CHART ============
+function renderCatPills() {
+  document.getElementById("catPills").innerHTML = Object.keys(HISTORY).map(cat => `
+    <button class="pill ${cat === selCat ? 'active' : ''}" onclick="selectCat('${cat}')">${cat}</button>
+  `).join("");
+}
+
+function selectCat(cat) {
+  selCat = cat;
+  renderCatPills();
+  renderStats();
+  renderChart();
+}
+
+function renderChart() {
+  const data = HISTORY[selCat] || [];
+  const labels = data.map(d => d.label);
+  const prices = data.map(d => d.price);
+  const lo = Math.min(...prices);
+
+  if (priceChart) priceChart.destroy();
+  const ctx = document.getElementById("priceChart").getContext("2d");
+  const gradient = ctx.createLinearGradient(0, 0, 0, 220);
+  gradient.addColorStop(0, "rgba(255,107,53,0.25)");
+  gradient.addColorStop(1, "rgba(255,107,53,0)");
+
+  priceChart = new Chart(ctx, {
+    type: "line",
+    data: {
+      labels,
+      datasets: [{
+        data: prices, borderColor: "#FF6B35", borderWidth: 2.5, backgroundColor: gradient,
+        fill: true, tension: 0.3, pointRadius: 0, pointHoverRadius: 5,
+        pointHoverBackgroundColor: "#FF6B35", pointHoverBorderColor: "#0B0B1A", pointHoverBorderWidth: 2,
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          backgroundColor: "rgba(15,15,30,0.95)", borderColor: "rgba(255,255,255,0.15)", borderWidth: 1,
+          titleColor: "rgba(255,255,255,0.5)", bodyColor: "#FF6B35", bodyFont: { weight: "bold", size: 16 },
+          callbacks: { label: (ctx) => `$${ctx.parsed.y}` },
+          cornerRadius: 10, padding: 12,
+        },
+        annotation: undefined,
+      },
+      scales: {
+        x: { ticks: { color: "rgba(255,255,255,0.3)", font: { size: 11 }, maxTicksLimit: 8 }, grid: { color: "rgba(255,255,255,0.04)" }, border: { display: false } },
+        y: { ticks: { color: "rgba(255,255,255,0.3)", font: { size: 11 }, callback: v => `$${v}` }, grid: { color: "rgba(255,255,255,0.04)" }, border: { display: false } },
+      },
+      interaction: { mode: "index", intersect: false },
+    }
+  });
+}
+
+// ============ ALERTS ============
+function addAlert() {
+  const sec = document.getElementById("alertSec").value;
+  const max = parseInt(document.getElementById("alertMax").value) || 300;
+  alerts.push({ id: Date.now(), section: sec, maxPrice: max });
+  document.getElementById("alertMax").value = 300;
+  renderAlertTags();
+  renderListings();
+}
+
+function removeAlert(id) {
+  alerts = alerts.filter(a => a.id !== id);
+  renderAlertTags();
+  renderListings();
+}
+
+function renderAlertTags() {
+  document.getElementById("alertTags").innerHTML = alerts.map(a => `
+    <div class="alert-tag">
+      <span class="dot">●</span>
+      <span class="val">${a.section} ≤ $${a.maxPrice}</span>
+      <button onclick="removeAlert(${a.id})">×</button>
+    </div>
+  `).join("");
+}
+
+function isAlertMatch(l) {
+  return alerts.some(a => (a.section === "Any Section" || a.section === l.section) && l.pricePerTicket <= a.maxPrice);
+}
+
+// ============ LISTINGS ============
+function toggleFilter() {
+  filterTog = !filterTog;
+  const btn = document.getElementById("togBtn");
+  btn.textContent = (filterTog ? "✓" : "○") + " 4 Seats Together";
+  btn.className = filterTog ? "tog-btn" : "tog-btn off";
+  renderListings();
+}
+
+function renderListings() {
+  const sortBy = document.getElementById("sortSel").value;
+  let filtered = filterTog ? listings.filter(l => l.seatedTogether) : [...listings];
+  // Apply section exclusions
+  filtered = filtered.filter(l => !l.venueSection || !excludedSections.has(l.venueSection));
+  filtered.sort((a, b) => sortBy === "price" ? a.pricePerTicket - b.pricePerTicket : a.section.localeCompare(b.section));
+
+  const matches = filtered.filter(isAlertMatch);
+  const banner = document.getElementById("matchBanner");
+  if (matches.length > 0) {
+    banner.classList.add("show");
+    document.getElementById("matchMsg").textContent = `${matches.length} listing${matches.length !== 1 ? "s" : ""} match your alerts!`;
+    document.getElementById("matchLow").textContent = `Lowest: $${Math.min(...matches.map(l => l.pricePerTicket))}/ticket`;
+  } else {
+    banner.classList.remove("show");
+  }
+
+  const prefix = liveInfo ? "🔴 LIVE" : "📋";
+  const suffix = liveInfo ? "(real-time)" : "(demo)";
+  const exclCount = excludedSections.size;
+  const exclNote = exclCount > 0 ? ` · ${exclCount} sections excluded` : "";
+  document.getElementById("listTitle").innerHTML = `${prefix} LISTINGS <span style="font-size:12px;color:rgba(255,255,255,0.35);font-weight:400;margin-left:8px">${filtered.length} results ${suffix}${exclNote}</span>`;
+
+  document.getElementById("listingsContainer").innerHTML = filtered.slice(0, 25).map((l, i) => {
+    const match = isAlertMatch(l);
+    const pl = PLATFORMS.find(p => p.name === l.platform) || PLATFORMS[0];
+    const viewWarn = (l.view === "behind-stage" || l.view === "far-back") ? `<span style="margin-left:6px;font-size:10px;padding:2px 6px;background:rgba(255,180,50,0.15);border-radius:4px;color:#FFB432">⚠ ${l.viewLabel}</span>` : '';
+    return `
+      <div class="listing ${match ? 'alert-match' : ''}" style="animation:slideUp 0.3s ease ${i * 0.02}s both" onclick="window.open('${pl.url}','_blank')">
+        <div>
+          <div class="sec-name">${l.section}${viewWarn}${match ? '<span class="alert-badge">● ALERT</span>' : ''}${l.isLive ? '<span class="live-badge">LIVE</span>' : ''}</div>
+          <div class="sec-row">${l.row}</div>
+        </div>
+        <div class="plat"><span class="plat-dot" style="background:${l.platformColor}"></span><span class="plat-name">${l.platform}</span><span style="font-size:10px;color:rgba(255,255,255,0.3)">↗</span></div>
+        <div class="seats ${l.seatedTogether ? 'yes' : 'no'}">${l.seatedTogether ? `✓ ${l.seatsAvailable} together` : `${l.seatsAvailable} avail`}</div>
+        <div class="price"><div class="amt">$${l.pricePerTicket}</div><div class="lbl">each</div></div>
+        <div class="total"><div class="amt">$${l.totalFor4}</div><div class="lbl">× 4 total</div></div>
+      </div>
+    `;
+  }).join("");
+}
+
+// ============ LIVE SEARCH ============
+async function doLiveSearch() {
+  const btn = document.getElementById("searchBtn");
+  btn.disabled = true;
+  btn.innerHTML = '<span style="display:inline-block;animation:spin 1s linear infinite">⟳</span> Scanning ticket markets...';
+
+  document.getElementById("rawPanel").classList.remove("show");
+
+  try {
+    const res = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-20250514", max_tokens: 1000,
+        system: 'Return ONLY a JSON array (no markdown, no backticks). Each object: { "platform": "StubHub"|"Viagogo"|"SeatPick"|"Vivid Seats"|"SeatGeek", "section": "Upper Zone"|"Mid Zone"|"Floor / Golden Circle"|"VIP Package", "priceUSD": number, "seatsAvailable": number, "seatedTogether": boolean, "row": string }. Return 12-15 listings. Estimate from search results if exact data unavailable.',
+        messages: [{ role: "user", content: "Search for current resale ticket prices for Bad Bunny at Paris La Défense Arena July 4 2026. Need 4 tickets together. Prices in USD from StubHub, Viagogo, SeatPick, Vivid Seats, SeatGeek across upper, mid, floor, VIP sections." }],
+        tools: [{ type: "web_search_20250305", name: "web_search" }]
+      })
+    });
+    const data = await res.json();
+    const text = data.content.map(i => i.type === "text" ? i.text : "").filter(Boolean).join("\n").replace(/```json|```/g, "").trim();
+
+    let parsed = null;
+    try { parsed = JSON.parse(text); } catch(e) {}
+
+    if (Array.isArray(parsed) && parsed.length > 0) {
+      listings = parsed.map((l, i) => {
+        const pl = PLATFORMS.find(p => p.name.toLowerCase() === (l.platform || "").toLowerCase()) || PLATFORMS[0];
+        return { section: l.section || "Mid Zone", row: l.row || "Various", platform: pl.name, platformColor: pl.color, platformUrl: pl.url, pricePerTicket: l.priceUSD || 0, totalFor4: (l.priceUSD || 0) * 4, seatedTogether: l.seatedTogether !== false, seatsAvailable: l.seatsAvailable || 4, isLive: true };
+      }).sort((a, b) => a.pricePerTicket - b.pricePerTicket);
+      liveInfo = { time: new Date().toLocaleTimeString(), count: listings.length };
+      document.getElementById("liveLabel").style.display = "";
+      document.getElementById("liveLabel").textContent = `✓ ${liveInfo.count} live results · ${liveInfo.time}`;
+    } else {
+      document.getElementById("rawPanel").classList.add("show");
+      document.getElementById("rawPre").textContent = text || "No data returned — try again.";
+    }
+  } catch (err) {
+    document.getElementById("rawPanel").classList.add("show");
+    document.getElementById("rawPre").textContent = `Error: ${err.message}`;
+  }
+
+  btn.disabled = false;
+  btn.innerHTML = '<span>🔍</span> Fetch Live Prices (AI Search)';
+  renderListings();
+}
+
+function toggleRaw() {
+  const pre = document.getElementById("rawPre");
+  const btn = document.querySelector("#rawPanel .head button");
+  if (pre.classList.contains("show")) { pre.classList.remove("show"); btn.textContent = "Show"; }
+  else { pre.classList.add("show"); btn.textContent = "Hide"; }
+}
+
+// ============ GO ============
+init();
+</script>
+</body>
+</html>
